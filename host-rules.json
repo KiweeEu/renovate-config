@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Credentials for packages.shopware.com and reg.kiwee.eu. Requires the Mend secrets SHOPWARE_PACKAGES_TOKEN, DOCKER_REG_RENOVATE_USERNAME and DOCKER_REG_RENOVATE_TOKEN in the extending repository's organisation.",
+  "hostRules": [
+    {
+      "matchHost": "packages.shopware.com",
+      "hostType": "packagist",
+      "token": "{{ secrets.SHOPWARE_PACKAGES_TOKEN }}"
+    },
+    {
+      "matchHost": "reg.kiwee.eu",
+      "hostType": "docker",
+      "username": "{{ secrets.DOCKER_REG_RENOVATE_USERNAME }}",
+      "password": "{{ secrets.DOCKER_REG_RENOVATE_TOKEN }}"
+    }
+  ]
+}
